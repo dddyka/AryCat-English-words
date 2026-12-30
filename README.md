@@ -2,6 +2,8 @@
 
 AryCat Molecular Biology 是一款面向全英文课程的离线 Android 背词应用。星曦陪你学习 537 个专业词条，练习 58 道简答与机制题。内置 1,727 段英语合成语音，支持词卡、双向选择、拼写、听音、定义背诵和间隔复习。
 
+**[下载 Android 安装包 · 2.0.0](https://github.com/dddyka/AryCat-English-words/releases/download/v2.0.0/AryCat-2.0.0.apk)**　·　[完整源码](https://github.com/dddyka/AryCat-English-words/releases/download/v2.0.0/AryCat-2.0.0-source.zip)　·　[独立词库](https://github.com/dddyka/AryCat-English-words/releases/download/v2.0.0/words.json)　·　[版本记录](https://github.com/dddyka/AryCat-English-words/releases)
+
 ## 2.0.0 更新
 
 - 修复输入关键词后词库仍显示全部词条的问题。输入 PCR 时会先显示 PCR，随后列出 RT-PCR 和 qPCR。
