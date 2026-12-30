@@ -2,37 +2,12 @@ name: Publish AryCat 2.0.0
 on:
   push:
     branches: [main]
-    paths: ['distribution/2.0.0/**', '.github/workflows/release-2.0.0.yml']
+    paths: ['distribution/2.0.0/**']
 permissions:
   contents: write
 jobs:
-  update-notes:
-    if: github.repository == 'dddyka/AryCat-English-words' && github.event.before == '56c953dda97695d48c351128856a66814e63eaec'
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - name: Edit existing 2.0.0 title and notes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          endpoint='repos/dddyka/AryCat-English-words/releases/503350181'
-          gh api "$endpoint" --jq '[.tag_name, .updated_at] | join(" ")' | grep -Fx 'v2.0.0 2026-12-30T02:59:44Z'
-          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          **[下载 Android 安装包（APK）](https://github.com/dddyka/AryCat-English-words/releases/download/v2.0.0/AryCat-2.0.0.apk)**
-
-          已安装 1.3.0 的用户可直接覆盖安装，保留学习记录。
-
-          ### 本次更新
-
-          - 修复输入关键词后词库列表不刷新的问题，精确匹配的词条优先显示。
-          - 搜索支持全角字符、中英文混排和不同的连字符写法。
-          - 启动页默认显示 1.6 秒，可在「设置 → 颜色与显示」中调整。
-          - 设置页新增 GitHub 项目入口。
-          NOTES
-          gh api -X PATCH "$endpoint" -f name='AryCat 2.0.0' -F body=@"$RUNNER_TEMP/notes.md" --jq '.html_url'
   release:
-    if: github.repository == 'dddyka/AryCat-English-words' && github.event.before != '56c953dda97695d48c351128856a66814e63eaec'
+    if: github.repository == 'dddyka/AryCat-English-words'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
